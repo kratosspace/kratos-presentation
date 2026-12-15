@@ -29,6 +29,8 @@
       ]
     ],
   )
+  #v(0.5em)
+  #text(size: 0.88em, fill: soft)[Routine handling takes crew time away from work that needs an astronaut.]
 ]
 
 #let earth = image(bytes(
@@ -41,20 +43,22 @@
 )
 
 #slide[
-  = Autonomous where it can be. Remote when needed.
+  = How the arm frees up crew time
 
   #grid(
     columns: (1fr, 1fr), gutter: 0.7em,
     [
       #photo("../figures/vr-operator.jpg", "Ground operator with a VR headset and motion controllers", height: 5.35cm)
-      #text(weight: "semibold", size: 0.83em)[Teleoperation] #text(size: 0.78em)[· Handle exceptions or new tasks.]
+      #text(weight: "semibold", size: 0.83em)[Ground takeover] #text(size: 0.78em)[· An operator steps in when needed.]
     ],
     [
       #photo("../figures/dual-arm-workflow.jpg", "Overhead concept view of two arms handling a lab sample", height: 5.35cm)
-      #text(weight: "semibold", size: 0.83em)[Autonomy] #text(size: 0.78em)[· Repeat validated steps on board.]
+      #text(weight: "semibold", size: 0.83em)[Autonomy by default] #text(size: 0.78em)[· Run routine steps on board.]
     ],
   )
-  #v(0.55em)
+  #v(0.5em)
+  #align(center, text(size: 0.78em, fill: soft)[If the robot gets stuck, ground control can take over.])
+  #v(0.3em)
   #grid(
     columns: (1fr, 1.35fr, 1fr), align: center + horizon, gutter: 0.3em,
     [#earth \ #text(size: 0.72em, weight: "semibold")[Earth · VR operator]],
@@ -72,20 +76,24 @@
   #grid(
     columns: (1fr, 1fr), gutter: 0.9em,
     align(center)[
-      #block(width: 100%, height: 6.6cm, fill: navy, radius: 0.25em)[
-        #align(center + horizon, image("../figures/so101-follower.jpg", width: 97%, height: 6.35cm, fit: "contain", alt: "SO-101 follower arm"))
+      #block(width: 100%, height: 5.85cm, fill: navy, radius: 0.25em)[
+        #align(center + horizon, image("../figures/so101-follower.jpg", width: 97%, height: 5.6cm, fit: "contain", alt: "SO-101 follower arm"))
       ]
       #text(weight: "semibold")[March · Bench prototype] #linebreak()
       #link("https://huggingface.co/docs/lerobot/main/en/so101")[#note[SO-101 follower · LeRobot]]
     ],
     align(center)[
-      #block(width: 100%, height: 6.6cm, fill: navy, radius: 0.25em)[
-        #align(center + bottom, image("../figures/marco-sieber.png", height: 6.4cm, fit: "contain", alt: "ESA astronaut Marco Sieber"))
+      #block(width: 100%, height: 5.85cm, fill: navy, radius: 0.25em)[
+        #align(center + bottom, image("../figures/marco-sieber.png", height: 5.65cm, fit: "contain", alt: "ESA astronaut Marco Sieber"))
       ]
       #text(weight: "semibold")[May · Proposed operator trial] #linebreak()
       #note[Invite Marco Sieber to operate the prototype.]
     ],
   )
+  #v(0.5em)
+  #card(accent-top: true)[
+    #text(size: 0.85em)[Start with the small SO-101 and swappable grippers. Scale to a larger arm once reach and payload needs are clear.]
+  ]
 ]
 
 #let milestone(date, title) = align(center)[
