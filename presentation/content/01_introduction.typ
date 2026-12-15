@@ -31,46 +31,59 @@
   )
 ]
 
+#let earth = image(bytes(
+  "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='#e8edf9' stroke-width='1.7'><circle cx='16' cy='16' r='12'/><ellipse cx='16' cy='16' rx='5' ry='12'/><path d='M4 16h24M6 10h20M6 22h20'/></svg>"),
+  format: "svg", width: 0.88cm,
+)
+#let station = image(bytes(
+  "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='#e8edf9' stroke-width='1.7'><path d='M3 16h26M16 6v20'/><rect x='12' y='9' width='8' height='14' rx='3'/><rect x='2' y='10' width='7' height='12' rx='1'/><rect x='23' y='10' width='7' height='12' rx='1'/><path d='M3 13h5m-5 6h5m16-6h5m-5 6h5'/></svg>"),
+  format: "svg", width: 0.88cm,
+)
+
 #slide[
   = Autonomous where it can be. Remote when needed.
 
   #grid(
     columns: (1fr, 1fr), gutter: 0.7em,
     [
-      #photo("../figures/dual-arm-concept.jpg", "Two SO-101-inspired arms working at a lab bench", height: 6.3cm)
-      #v(0.2em)
-      #text(weight: "semibold")[Autonomous] · Repeat validated steps, like moving a sample.
+      #photo("../figures/vr-operator.jpg", "Ground operator with a VR headset and motion controllers", height: 5.35cm)
+      #text(weight: "semibold", size: 0.83em)[Teleoperation] #text(size: 0.78em)[· Handle exceptions or new tasks.]
     ],
     [
-      #photo("../figures/vr-operator.jpg", "Operator wearing a VR headset with two tracked hand controllers", height: 6.3cm)
-      #v(0.2em)
-      #text(weight: "semibold")[Teleoperated] · A ground operator handles unfamiliar tasks or takes over when needed.
+      #photo("../figures/dual-arm-workflow.jpg", "Overhead concept view of two arms handling a lab sample", height: 5.35cm)
+      #text(weight: "semibold", size: 0.83em)[Autonomy] #text(size: 0.78em)[· Repeat validated steps on board.]
     ],
   )
-  #v(0.35em)
-  #link("https://huggingface.co/docs/lerobot/main/isaac_teleop")[#note[Concept illustrations · LeRobot XR reference]]
+  #v(0.55em)
+  #grid(
+    columns: (1fr, 1.35fr, 1fr), align: center + horizon, gutter: 0.3em,
+    [#earth \ #text(size: 0.72em, weight: "semibold")[Earth · VR operator]],
+    [
+      #text(fill: accent, size: 0.72em)[Motion commands →] #linebreak()
+      #text(fill: soft, size: 0.72em)[← Live camera view]
+    ],
+    [#station \ #text(size: 0.72em, weight: "semibold")[Station · Robot arms]],
+  )
 ]
 
 #slide[
   = Start on the ground with the SO-101
 
   #grid(
-    columns: (1.55fr, 1fr), gutter: 1.2em,
-    [
-      #v(0.45em)
-      #card(title: "March · Bench prototype", accent-top: true)[
-        Build an SO-101 test setup with cameras and representative lab hardware.
+    columns: (1fr, 1fr), gutter: 0.9em,
+    align(center)[
+      #block(width: 100%, height: 6.6cm, fill: navy, radius: 0.25em)[
+        #align(center + horizon, image("../figures/so101-follower.jpg", width: 97%, height: 6.35cm, fit: "contain", alt: "SO-101 follower arm"))
       ]
-      #v(0.55em)
-      #card(title: "May · Proposed operator trial")[
-        Invite ESA astronaut Marco Sieber to operate the prototype and give feedback.
-      ]
-      #v(0.75em)
-      #text(fill: soft, size: 0.82em)[Which workflow could we try with a Starlab payload team?]
+      #text(weight: "semibold")[March · Bench prototype] #linebreak()
+      #link("https://huggingface.co/docs/lerobot/main/en/so101")[#note[SO-101 follower · LeRobot]]
     ],
     align(center)[
-      #image("../figures/marco-sieber.png", height: 7.65cm, fit: "contain", alt: "ESA astronaut Marco Sieber")
-      #note[Marco Sieber · Photo from the KRATOS Liftoff pitch]
+      #block(width: 100%, height: 6.6cm, fill: navy, radius: 0.25em)[
+        #align(center + bottom, image("../figures/marco-sieber.png", height: 6.4cm, fit: "contain", alt: "ESA astronaut Marco Sieber"))
+      ]
+      #text(weight: "semibold")[May · Proposed operator trial] #linebreak()
+      #note[Invite Marco Sieber to operate the prototype.]
     ],
   )
 ]
