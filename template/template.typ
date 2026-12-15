@@ -1,10 +1,10 @@
 // KRATOS slide template (Typst + polylux + presio).
 // Deep space (#070A17) ground, navy (#0B1026) panels, KRATOS red (#EE1C2E) accent.
 // Bundled fonts in fonts/: Michroma (display/headings), Instrument Sans (body), IBM Plex Mono (code/data).
-// Build with: typst compile --font-path template/fonts slides.typ
+// Build from repo root with: make   (or: typst compile --root . --font-path template/fonts decks/<name>/slides.typ build/<name>.pdf)
 //
-// Usage in slides.typ:
-//   #import "template/template.typ": *
+// Usage in decks/<name>/slides.typ:
+//   #import "../../template/template.typ": *
 //   #show: presentation
 //   #cover-slide(title: [...], subtitle: [...], authors: (...))
 //   #show: content-slides

@@ -1,5 +1,5 @@
-// Build: typst compile --font-path template/fonts slides.typ
-#import "template/template.typ": *
+// Build: make main
+#import "../../template/template.typ": *
 
 #show: presentation
 
@@ -7,7 +7,7 @@
   #set align(center)
   #grid(
     columns: (auto, auto, auto), gutter: 0.6em, align: horizon,
-    image("template/assets/kratos-lockup-horizontal-on-dark.svg", height: 1.50cm),
+    image("../../template/assets/kratos-lockup-horizontal-on-dark.svg", height: 1.50cm),
     text(fill: accent, size: 1.25em)[×],
     image("figures/starlab-wordmark.png", height: 0.55cm),
   )

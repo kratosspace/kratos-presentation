@@ -1,4 +1,4 @@
-#import "../template/template.typ": *
+#import "../../../template/template.typ": *
 
 #let photo(path, alt, height: 8.4cm) = image(
   path, width: 100%, height: height, fit: "cover", alt: alt,

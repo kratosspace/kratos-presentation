@@ -1,5 +1,6 @@
 {
+  "tinymist.rootPath": "${workspaceFolder}",
   "tinymist.fontPaths": [
-    "${workspaceFolder}/presentation/template/fonts"
+    "${workspaceFolder}/template/fonts"
   ]
 }

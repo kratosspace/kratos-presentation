@@ -1,22 +1,76 @@
-# KRATOS Presentation Template
+# KRATOS Presentations
 
-Typst (`polylux` + `presio`) presentation template in the KRATOS visual identity, with automated GitHub Pages deployment.
+Multi-deck Typst (`polylux` + `presio`) repository in the KRATOS visual identity, with automated GitHub Pages deployment.
 
-## Present
+## Repository Structure
 
-[![Open in presio](https://img.shields.io/badge/Open%20in-presio-239DAD)](https://presio.ch/present?from=https%3A%2F%2Fkratosspace.github.io%2Fkratos-presentation%2Fslides.pdf)
+```text
+kratos-presentation/
+├── template/                   # Shared KRATOS theme, SVG logos, and bundled fonts
+│   ├── template.typ
+│   ├── assets/
+│   └── fonts/
+├── decks/                      # One self-contained folder per presentation deck
+│   ├── main/                   # Primary KRATOS deck         -> build/slides.pdf
+│   └── top5-competitors/       # Top 5 competitors + visuals -> build/top5-competitors.pdf
+├── build/                      # (gitignored) Locally compiled PDFs
+├── Makefile                    # One-command local builds & live watch
+└── .github/workflows/slides.yml
+```
 
-The button opens the latest slides in [presio](https://presio.ch) with embedded videos playing. `slides.pdf` is not committed: [the Slides workflow](.github/workflows/slides.yml) builds it on every push and deploys `main` to <https://kratosspace.github.io/kratos-presentation/slides.pdf>.
+## Decks
 
-> **Note:** Enable **GitHub Pages → Source: GitHub Actions** in repository Settings once after pushing.
+| Deck | Source | Output PDF | Presio |
+|---|---|---|---|
+| **Main** | `decks/main/slides.typ` | `slides.pdf` | [Open in presio](https://presio.ch/present?from=https%3A%2F%2Fkratosspace.github.io%2Fkratos-presentation%2Fslides.pdf) |
+| **Top 5 Competitors** | `decks/top5-competitors/slides.typ` | `top5-competitors.pdf` | [Open in presio](https://presio.ch/present?from=https%3A%2F%2Fkratosspace.github.io%2Fkratos-presentation%2Ftop5-competitors.pdf) |
+
+PDFs are not committed to Git; [the Slides workflow](.github/workflows/slides.yml) builds every deck in `decks/*/slides.typ` on push and publishes them to <https://kratosspace.github.io/kratos-presentation/>.
 
 ## Local Build
 
+Requires **Typst 0.15+**:
+
 ```sh
-cd presentation
-typst compile --font-path template/fonts slides.typ
-# or live watch:
-typst watch --font-path template/fonts slides.typ
+# Build all decks into build/
+make
+
+# Build a single deck
+make top5-competitors
+make main
+
+# Live watch while editing
+make watch DECK=top5-competitors
 ```
 
-See [presentation/README.md](presentation/README.md) for the folder layout and `presio` video embedding details.
+Or invoke Typst directly from the repository root:
+
+```sh
+typst compile --root . --font-path template/fonts decks/top5-competitors/slides.typ build/top5-competitors.pdf
+```
+
+In VS Code, the **Tinymist** extension picks up `template/fonts` and the workspace root automatically via `.vscode/settings.json`.
+
+## Adding a New Deck
+
+1. Create `decks/<deck-name>/slides.typ` (plus optional `content/` and `figures/` folders).
+2. Import the shared theme at the top:
+   ```typst
+   #import "../../template/template.typ": *
+   ```
+3. Run `make <deck-name>` locally — GitHub Actions will automatically detect and publish it as `<deck-name>.pdf`.
+
+## Embedding Videos with presio
+
+Use `media(...)` from `@preview/presio:0.3.0`:
+
+```typst
+#media(
+  path("figures/demo.mp4"),
+  placeholder: image("figures/demo_poster.jpg", width: 100%),
+  controls: false,
+  autoplay: true,
+  loop: true,
+  width: 100%,
+)
+```
