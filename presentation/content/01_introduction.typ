@@ -1,40 +1,44 @@
-// Included from slides.typ.
 #import "../template/template.typ": *
 
+#let flow(..steps) = grid(
+  columns: (1fr, auto, 1fr, auto, 1fr),
+  gutter: 0.55em,
+  align: horizon,
+  ..steps.pos().enumerate().map(((i, step)) => {
+    let item = card(align(center, step), accent-top: i == 0)
+    if i == 0 { (item,) } else { (text(fill: accent)[→], item) }
+  }).flatten(),
+)
+
 #slide[
-  = The challenge inside the station
+  = Where do experiments still need crew?
+
+  #v(0.6em)
+  #text(fill: soft)[Example workflow to discuss with Starlab]
 
   #v(0.8em)
-  #text(size: 1.2em)[When an experiment needs physical handling, someone on board has to be available.]
+  #flow([*Set up* \ Swap a tray], [*Run* \ Load a sample], [*Recover* \ Inspect or reset])
 
-  #v(1em)
-  #grid(
-    columns: (1fr, 1fr),
-    gutter: 1em,
-    card(title: "Recurring work", accent-top: true)[
-      Load samples, swap trays or adjust instruments.
-    ],
-    card(title: "When something goes wrong")[
-      Check a setup, inspect a connection or reset equipment.
-    ],
-  )
+  #v(1.15em)
+  #text(font: heading-font, size: 1.05em)[Which steps could move to ground control?]
 ]
 
 #slide[
-  = What we want to build together
+  = What we could build together
 
-  #v(0.8em)
-  #text(size: 1.2em)[A compact robotic arm that can handle physical tasks inside Starlab.]
-
-  #v(1em)
   #grid(
-    columns: (1fr, 1fr),
+    columns: (1.9fr, 1fr),
     gutter: 1em,
-    card(title: "Operate from Earth", accent-top: true)[
-      Let a ground operator carry out a task and confirm the result.
+    [
+      #image("../figures/arm-concept.jpg", width: 100%, height: 7cm, fit: "cover", alt: "Concept of a compact arm loading an experiment cartridge")
+      #text(size: 0.62em, fill: muted)[Concept illustration · Example task]
     ],
-    card(title: "Automate repeatable steps")[
-      Repeat well-defined movements with operator supervision.
+    [
+      #text(size: 1.08em)[A compact arm for work inside the station.]
+      #v(0.75em)
+      #card(title: "Operate remotely")[Control the arm from Earth.]
+      #v(0.45em)
+      #card(title: "Automate repeatable steps")[Keep a human available for exceptions.]
     ],
   )
 ]
@@ -42,14 +46,19 @@
 #slide[
   = Start on the ground with the SO-101
 
-  #v(0.8em)
-  #text(size: 1.2em)[Use the SO-101 arm to try tasks with representative equipment.]
-
-  #v(1em)
-  #card(title: "What we'd like to learn from Starlab", accent-top: true)[
-    Which tasks still require crew time, and which could we test together?
-  ]
-
-  #v(0.8em)
-  Measure task success, operator time and manual interventions.
+  #grid(
+    columns: (1fr, 2fr),
+    gutter: 1.05em,
+    [
+      #image("../figures/so101-gripper.jpg", width: 100%, height: 6.5cm, fit: "cover", alt: "SO-101 gripper with a wrist camera")
+      #link("https://github.com/TheRobotStudio/SO-ARM100")[#text(size: 0.6em, fill: muted)[SO-101 gripper · The Robot Studio]]
+    ],
+    [
+      #text(size: 1.08em)[Which workflow should we test together?]
+      #v(0.7em)
+      #flow([Pick a task], [Try it on the bench], [Review the results])
+      #v(0.8em)
+      #text(size: 0.85em, fill: soft)[Measure task success, operator time and manual interventions.]
+    ],
+  )
 ]
