@@ -1,64 +1,112 @@
 #import "../template/template.typ": *
 
-#let flow(..steps) = grid(
-  columns: (1fr, auto, 1fr, auto, 1fr),
-  gutter: 0.55em,
-  align: horizon,
-  ..steps.pos().enumerate().map(((i, step)) => {
-    let item = card(align(center, step), accent-top: i == 0)
-    if i == 0 { (item,) } else { (text(fill: accent)[→], item) }
-  }).flatten(),
+#let photo(path, alt, height: 8.4cm) = image(
+  path, width: 100%, height: height, fit: "cover", alt: alt,
 )
+
+#let note(body) = text(size: 0.64em, fill: muted, body)
 
 #slide[
   = Where do experiments still need crew?
 
-  #v(0.6em)
-  #text(fill: soft)[Example workflow to discuss with Starlab]
+  #grid(
+    columns: (1.65fr, 1fr),
+    gutter: 0.95em,
+    [
+      #photo("../figures/orbital-experiment.jpg", "Illustration of an astronaut operating an experiment in a glovebox")
+      #note[Illustration of hands-on experiment work]
+    ],
+    [
+      #card(accent-top: true)[
+        *Set up* \
+        Swap trays or connect hardware.
 
-  #v(0.8em)
-  #flow([*Set up* \ Swap a tray], [*Run* \ Load a sample], [*Recover* \ Inspect or reset])
+        *Run* \
+        Load samples or operate an instrument.
 
-  #v(1.15em)
-  #text(font: heading-font, size: 1.05em)[Which steps could move to ground control?]
+        *Recover* \
+        Inspect, adjust or reset equipment.
+      ]
+    ],
+  )
 ]
 
 #slide[
-  = What we could build together
+  = Operate an arm from Earth
 
   #grid(
-    columns: (1.9fr, 1fr),
-    gutter: 1em,
+    columns: (1fr, 1fr), gutter: 0.7em,
     [
-      #image("../figures/arm-concept.jpg", width: 100%, height: 7cm, fit: "cover", alt: "Concept of a compact arm loading an experiment cartridge")
-      #text(size: 0.62em, fill: muted)[Concept illustration · Example task]
+      #photo("../figures/vr-operator.jpg", "Operator wearing a VR headset and holding two tracked controllers", height: 6.3cm)
+      #v(0.2em)
+      #text(weight: "semibold")[On Earth] · VR headset and hand controllers
     ],
     [
-      #text(size: 1.08em)[A compact arm for work inside the station.]
-      #v(0.75em)
-      #card(title: "Operate remotely")[Control the arm from Earth.]
-      #v(0.45em)
-      #card(title: "Automate repeatable steps")[Keep a human available for exceptions.]
+      #photo("../figures/arm-concept.jpg", "Concept arm loading a sample cartridge in a station lab", height: 6.3cm)
+      #v(0.2em)
+      #text(weight: "semibold")[On station] · Arm, gripper and cameras
     ],
   )
+  #v(0.4em)
+  #text(fill: soft, size: 0.8em)[Hand motion drives the arm. Cameras send the operator a live view.]
+  #h(0.6em)
+  #link("https://huggingface.co/docs/lerobot/main/isaac_teleop")[#note[Concept illustrations · LeRobot XR reference]]
 ]
 
 #slide[
   = Start on the ground with the SO-101
 
   #grid(
-    columns: (1fr, 2fr),
-    gutter: 1.05em,
+    columns: (1.6fr, 1fr), gutter: 0.95em,
     [
-      #image("../figures/so101-gripper.jpg", width: 100%, height: 6.5cm, fit: "cover", alt: "SO-101 gripper with a wrist camera")
-      #link("https://github.com/TheRobotStudio/SO-ARM100")[#text(size: 0.6em, fill: muted)[SO-101 gripper · The Robot Studio]]
+      #image("../figures/so101-bench.svg", width: 100%)
+      #note[Bench schematic · Optional pair of SO-101 arms]
     ],
     [
-      #text(size: 1.08em)[Which workflow should we test together?]
-      #v(0.7em)
-      #flow([Pick a task], [Try it on the bench], [Review the results])
-      #v(0.8em)
-      #text(size: 0.85em, fill: soft)[Measure task success, operator time and manual interventions.]
+      #card(title: "First build", accent-top: true)[
+        One SO-101 arm, a camera and mock lab hardware.
+      ]
+      #v(0.6em)
+      #card(title: "If the task needs two hands")[
+        Add a second arm so one gripper can hold while the other works.
+      ]
     ],
+  )
+  #v(0.7em)
+  #text(font: heading-font, size: 0.92em)[Which task could we try with a Starlab payload team?]
+]
+
+#let milestone(date, title) = align(center)[
+  #text(fill: accent, size: 0.72em, weight: "semibold", date)
+  #v(0.14em)
+  #circle(radius: 3pt, fill: accent)
+  #v(0.12em)
+  #text(size: 0.87em, weight: "semibold", title)
+]
+
+#let portrait(path, name) = card(align(center)[
+  #image(path, height: 2.45cm, fit: "contain")
+  #v(0.22em)
+  #text(size: 0.72em, weight: "semibold", name)
+])
+
+#slide[
+  = Team and proposed timeline
+
+  #v(0.5em)
+  #place(dy: 1.12cm, line(length: 100%, stroke: 1pt + accent))
+  #grid(
+    columns: (1fr, 1fr, 1fr), gutter: 0.5em,
+    milestone([MAR 2027], [SO-101 prototype]),
+    milestone([FALL 2027], [Zero-g flight target]),
+    milestone([2028+], [Explore Starlab integration]),
+  )
+  #v(1.2em)
+  #grid(
+    columns: (1fr, 1fr, 1fr, 1fr), gutter: 0.55em,
+    portrait("../figures/klaus.png", [Klaus Möri]),
+    portrait("../figures/nicolas.png", [Nicolas Dexter]),
+    portrait("../figures/fabrizio.png", [Fabrizio Marti]),
+    portrait("../figures/sejohn.png", [Sejohn Uruthiralingam]),
   )
 ]

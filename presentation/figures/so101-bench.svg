@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 350" role="img" aria-label="Two bench-mounted robot arms with grippers around an instrument">
+  <defs>
+    <g id="arm">
+      <path d="M 89,260 L 89,198 L 148,83 L 244,148 L 251,177" fill="none" stroke="#dde4f4" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M 89,260 L 89,198 L 148,83 L 244,148 L 251,177" fill="none" stroke="#7589b0" stroke-width="2" stroke-linecap="round"/>
+      <g fill="#171f35" stroke="#a0afca" stroke-width="3">
+        <circle cx="89" cy="198" r="15"/><circle cx="148" cy="83" r="16"/><circle cx="244" cy="148" r="13"/>
+      </g>
+      <path d="M 242,173 L 260,173 L 262,192 L 255,199 M 242,173 L 241,191 L 247,198" fill="none" stroke="#edf2fb" stroke-width="5" stroke-linecap="round"/>
+      <rect x="51" y="253" width="76" height="17" rx="4" fill="#7589b0"/>
+    </g>
+  </defs>
+  <rect width="680" height="350" rx="20" fill="#101525"/>
+  <path d="M 32,270 H 648" stroke="#7386a8" stroke-width="3"/>
+  <path d="M 40,289 H 640" stroke="#e51c40" stroke-width="2"/>
+  <use href="#arm"/><use href="#arm" transform="translate(680 0) scale(-1 1)"/>
+  <rect x="281" y="214" width="118" height="56" rx="8" fill="#273653" stroke="#9daccc" stroke-width="2"/>
+  <rect x="303" y="227" width="74" height="20" rx="4" fill="#0a0d19"/>
+  <circle cx="340" cy="257" r="4" fill="#ff3154"/>
+</svg>

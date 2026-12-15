@@ -14,9 +14,7 @@
   #v(0.45em)
   #text(font: heading-font, size: 1.35em)[A robotic arm for Starlab]
   #v(0.55em)
-  #image("figures/starlab-render.jpg", width: 65%, height: 7.1cm, fit: "contain", alt: "Starlab station concept in orbit")
-  #v(0.2em)
-  #text(size: 0.62em, fill: muted)[Exploratory discussion · Station artwork from the KRATOS Liftoff pitch]
+  #image("figures/starlab-render.jpg", width: 81%, height: 8.4cm, fit: "contain", alt: "Starlab station concept in orbit")
 ]
 
 #show: content-slides
