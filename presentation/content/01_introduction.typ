@@ -32,24 +32,22 @@
 ]
 
 #slide[
-  = Operate an arm from Earth
+  = Autonomous where it can be. Remote when needed.
 
   #grid(
     columns: (1fr, 1fr), gutter: 0.7em,
     [
-      #photo("../figures/vr-operator.jpg", "Operator wearing a VR headset and holding two tracked controllers", height: 6.3cm)
+      #photo("../figures/dual-arm-concept.jpg", "Two SO-101-inspired arms working at a lab bench", height: 6.3cm)
       #v(0.2em)
-      #text(weight: "semibold")[On Earth] · VR headset and hand controllers
+      #text(weight: "semibold")[Autonomous] · Repeat validated steps, like moving a sample.
     ],
     [
-      #photo("../figures/arm-concept.jpg", "Concept arm loading a sample cartridge in a station lab", height: 6.3cm)
+      #photo("../figures/vr-operator.jpg", "Operator wearing a VR headset with two tracked hand controllers", height: 6.3cm)
       #v(0.2em)
-      #text(weight: "semibold")[On station] · Arm, gripper and cameras
+      #text(weight: "semibold")[Teleoperated] · A ground operator handles unfamiliar tasks or takes over when needed.
     ],
   )
-  #v(0.4em)
-  #text(fill: soft, size: 0.8em)[Hand motion drives the arm. Cameras send the operator a live view.]
-  #h(0.6em)
+  #v(0.35em)
   #link("https://huggingface.co/docs/lerobot/main/isaac_teleop")[#note[Concept illustrations · LeRobot XR reference]]
 ]
 
@@ -57,23 +55,24 @@
   = Start on the ground with the SO-101
 
   #grid(
-    columns: (1.6fr, 1fr), gutter: 0.95em,
+    columns: (1.55fr, 1fr), gutter: 1.2em,
     [
-      #image("../figures/so101-bench.svg", width: 100%)
-      #note[Bench schematic · Optional pair of SO-101 arms]
+      #v(0.45em)
+      #card(title: "March · Bench prototype", accent-top: true)[
+        Build an SO-101 test setup with cameras and representative lab hardware.
+      ]
+      #v(0.55em)
+      #card(title: "May · Proposed operator trial")[
+        Invite ESA astronaut Marco Sieber to operate the prototype and give feedback.
+      ]
+      #v(0.75em)
+      #text(fill: soft, size: 0.82em)[Which workflow could we try with a Starlab payload team?]
     ],
-    [
-      #card(title: "First build", accent-top: true)[
-        One SO-101 arm, a camera and mock lab hardware.
-      ]
-      #v(0.6em)
-      #card(title: "If the task needs two hands")[
-        Add a second arm so one gripper can hold while the other works.
-      ]
+    align(center)[
+      #image("../figures/marco-sieber.png", height: 7.65cm, fit: "contain", alt: "ESA astronaut Marco Sieber")
+      #note[Marco Sieber · Photo from the KRATOS Liftoff pitch]
     ],
   )
-  #v(0.7em)
-  #text(font: heading-font, size: 0.92em)[Which task could we try with a Starlab payload team?]
 ]
 
 #let milestone(date, title) = align(center)[
@@ -96,8 +95,9 @@
   #v(0.5em)
   #place(dy: 1.12cm, line(length: 100%, stroke: 1pt + accent))
   #grid(
-    columns: (1fr, 1fr, 1fr), gutter: 0.5em,
+    columns: (1fr, 1fr, 1fr, 1fr), gutter: 0.5em,
     milestone([MAR 2027], [SO-101 prototype]),
+    milestone([MAY 2027], [Proposed Marco Sieber trial]),
     milestone([FALL 2027], [Zero-g flight target]),
     milestone([2028+], [Explore Starlab integration]),
   )

@@ -14,7 +14,7 @@
   #v(0.45em)
   #text(font: heading-font, size: 1.35em)[A robotic arm for Starlab]
   #v(0.55em)
-  #image("figures/starlab-render.jpg", width: 81%, height: 8.4cm, fit: "contain", alt: "Starlab station concept in orbit")
+  #image("figures/dual-arm-concept.jpg", width: 65%, height: 7.85cm, fit: "cover", alt: "SO-101-inspired dual-arm concept at an orbital lab workbench")
 ]
 
 #show: content-slides
