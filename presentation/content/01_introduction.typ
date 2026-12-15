@@ -2,44 +2,54 @@
 #import "../template/template.typ": *
 
 #slide[
-  = From exercise hardware to robotics
+  = The challenge inside the station
 
   #v(0.8em)
-  #text(size: 1.2em)[Four ETH Zurich master's students with experience in robotics, mechanical design and computer vision.]
-  #v(1.1em)
-  #card(title: "What we've built", accent-top: true)[
-    A flywheel demonstrator, a motorised CAD concept and camera-based exercise tracking.
-  ]
-]
-
-#slide[
-  = Where could robotics help?
+  #text(size: 1.2em)[When an experiment needs physical handling, someone on board has to be available.]
 
   #v(1em)
   #grid(
-    columns: (1fr, 1fr, 1fr),
+    columns: (1fr, 1fr),
     gutter: 1em,
-    card(title: "Run experiments", accent-top: true)[
-      Handle samples, swap trays or operate instruments from Earth.
+    card(title: "Recurring work", accent-top: true)[
+      Load samples, swap trays or adjust instruments.
     ],
-    card(title: "Inspect equipment")[
-      Give ground teams a closer look when hardware needs troubleshooting.
-    ],
-    card(title: "Support routine servicing")[
-      Assist with recurring equipment setup or component swaps.
+    card(title: "When something goes wrong")[
+      Check a setup, inspect a connection or reset equipment.
     ],
   )
 ]
 
 #slide[
-  = What should we explore together?
+  = What we want to build together
 
   #v(0.8em)
-  #text(size: 1.35em)[Which tasks still need hands on board?]
+  #text(size: 1.2em)[A compact robotic arm that can handle physical tasks inside Starlab.]
+
+  #v(1em)
+  #grid(
+    columns: (1fr, 1fr),
+    gutter: 1em,
+    card(title: "Operate from Earth", accent-top: true)[
+      Let a ground operator carry out a task and confirm the result.
+    ],
+    card(title: "Automate repeatable steps")[
+      Repeat well-defined movements with operator supervision.
+    ],
+  )
+]
+
+#slide[
+  = Start on the ground with the SO-101
+
   #v(0.8em)
-  Which come up often? Where does planned automation already help?
-  #v(1.1em)
-  #card(title: "A practical next step", accent-top: true)[
-    Speak with one Starlab operations or payload team. If we identify a useful task, test it together on the ground.
+  #text(size: 1.2em)[Use the SO-101 arm to try tasks with representative equipment.]
+
+  #v(1em)
+  #card(title: "What we'd like to learn from Starlab", accent-top: true)[
+    Which tasks still require crew time, and which could we test together?
   ]
+
+  #v(0.8em)
+  Measure task success, operator time and manual interventions.
 ]

@@ -4,9 +4,8 @@
 #show: presentation
 
 #cover-slide(
-  title: [What could we automate on Starlab?],
-  subtitle: [A conversation about research and operations inside the station],
-  authors: ("Team KRATOS",),
+  title: [A robotic arm for Starlab],
+  subtitle: [KRATOS × Starlab discussion],
 )
 
 #show: content-slides
