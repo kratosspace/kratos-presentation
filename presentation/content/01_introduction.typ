@@ -42,31 +42,40 @@
   format: "svg", width: 0.88cm,
 )
 
+#let icon(body) = image(bytes(
+  "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 32' fill='none' stroke='#e8edf9' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'>" + body + "</svg>",
+), format: "svg", width: 1.05cm)
+
+#let robot-arm = icon("<path d='M7 27h17m-13 0v-5l7-13 11 6v5m-3 3v-3h6v3'/><circle cx='18' cy='9' r='2.5'/><circle cx='11' cy='22' r='2.5'/>")
+#let gripper = icon("<rect x='13' y='4' width='14' height='8' rx='2'/><path d='M14 12l-3 9 4 5m11-14 3 9-4 5M18 26h4'/>")
+#let larger-arm = icon("<path d='M3 28h24m-18 0v-7l7-15 17 7v7m-4 4v-4h8v4'/><circle cx='16' cy='6' r='3'/><circle cx='9' cy='21' r='3'/><circle cx='33' cy='13' r='2.5'/>")
+#let repeat = icon("<path d='M12 10a10 10 0 1 1-2 12m2-16v5H7m12 5 3 3 5-6'/>")
+#let diagram-node(symbol, label) = align(center)[
+  #symbol #linebreak()
+  #text(size: 0.72em, weight: "semibold", label)
+]
+
 #slide[
-  = How the arm frees up crew time
+  = Less hands-on work for the crew
 
   #grid(
     columns: (1fr, 1fr), gutter: 0.7em,
-    [
-      #photo("../figures/vr-operator.jpg", "Ground operator with a VR headset and motion controllers", height: 5.35cm)
-      #text(weight: "semibold", size: 0.83em)[Ground takeover] #text(size: 0.78em)[· An operator steps in when needed.]
-    ],
-    [
-      #photo("../figures/dual-arm-workflow.jpg", "Overhead concept view of two arms handling a lab sample", height: 5.35cm)
-      #text(weight: "semibold", size: 0.83em)[Autonomy by default] #text(size: 0.78em)[· Run routine steps on board.]
-    ],
+    photo("../figures/vr-operator.jpg", "Ground operator with VR headset and controllers", height: 5.25cm),
+    photo("../figures/dual-arm-workflow.jpg", "Two arms handling a sample on a station workbench", height: 5.25cm),
   )
-  #v(0.5em)
-  #align(center, text(size: 0.78em, fill: soft)[If the robot gets stuck, ground control can take over.])
-  #v(0.3em)
+  #v(0.6em)
   #grid(
-    columns: (1fr, 1.35fr, 1fr), align: center + horizon, gutter: 0.3em,
-    [#earth \ #text(size: 0.72em, weight: "semibold")[Earth · VR operator]],
+    columns: (1fr, 1.2fr, 1fr, 0.5fr, 1fr),
+    align: center + horizon,
+    gutter: 0.28em,
+    diagram-node(earth, [Earth operator]),
     [
-      #text(fill: accent, size: 0.72em)[Motion commands →] #linebreak()
-      #text(fill: soft, size: 0.72em)[← Live camera view]
+      #text(fill: accent, size: 0.74em)[Commands →] #linebreak()
+      #text(fill: soft, size: 0.74em)[← Camera view]
     ],
-    [#station \ #text(size: 0.72em, weight: "semibold")[Station · Robot arms]],
+    diagram-node(station, [Station arms]),
+    text(fill: accent, size: 1.15em)[←],
+    diagram-node(repeat, [On-board autonomy]),
   )
 ]
 
@@ -90,10 +99,16 @@
       #note[Invite Marco Sieber to operate the prototype.]
     ],
   )
-  #v(0.5em)
-  #card(accent-top: true)[
-    #text(size: 0.85em)[Start with the small SO-101 and swappable grippers. Scale to a larger arm once reach and payload needs are clear.]
-  ]
+  #v(0.55em)
+  #grid(
+    columns: (1fr, auto, 1fr, auto, 1fr),
+    gutter: 0.5em, align: center + horizon,
+    diagram-node(robot-arm, [Small SO-101]),
+    text(fill: accent)[→],
+    diagram-node(gripper, [Swappable grippers]),
+    text(fill: accent)[→],
+    diagram-node(larger-arm, [Larger arm if needed]),
+  )
 ]
 
 #let milestone(date, title) = align(center)[
